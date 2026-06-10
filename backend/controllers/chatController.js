@@ -27,7 +27,10 @@ const accessChat = async (req, res) => {
     const createdChat = await Chat.create({
       chatName: "sender",
       isGroupChat: false,
-      users: [req.user._id, userId],
+      users: [
+  req.user.id,
+  userId,
+],
     });
 
     const fullChat = await Chat.findById(
